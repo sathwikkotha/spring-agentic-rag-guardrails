@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+guardrails:
+  qdrant:
+    base-url: http://localhost:6333
+  llm:
+    base-url: https://api.openai.com
+    api-key: ${OPENAI_API_KEY:}
+    model: gpt-5.4-mini
+    verifier-model: gpt-5.4-mini
+    max-tool-rounds: 8
+  budget:
+    monthly-usd-per-user: 1.00
+    per-user-backstop-multiplier: 4.0
+    input-usd-per-million: 2.50
+    output-usd-per-million: 15.00
+    hourly-requests-per-user: 30
